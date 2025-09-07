@@ -42,3 +42,44 @@ const coffeeSwiper = new Swiper('.coffeeSwiper', {
       }
     }
   });
+
+function toggleSearchBar() {
+  const input = document.getElementById("searchInput");
+  input.style.display = input.style.display === "inline-block" ? "none" : "inline-block";
+
+  input.style.display = isVisible ? "none" : "inline-block";
+  if (!isVisible) input.focus();
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    document.getElementById("searchInput").style.display = "none";
+  }
+});
+
+function searchCoffeeHub() {
+  const query = document.getElementById("searchInput").value.toLowerCase();
+
+  // Target only product descriptions and names
+  const items = document.querySelectorAll(".product, .coffee-item, .dessert-item, .menu-item");
+
+  let found = false;
+
+  items.forEach(item => {
+    const text = item.textContent.toLowerCase();
+
+    if (text.includes(query) && query.trim() !== "") {
+      item.style.backgroundColor = "#fff0f5"; // Light pink highlight
+      item.style.border = "2px solid #ff69b4"; // Cute border
+      item.style.borderRadius = "10px";
+      found = true;
+    } else {
+      item.style.backgroundColor = "transparent";
+      item.style.border = "none";
+    }
+  });
+
+  if (!found && query.trim() !== "") {
+    alert("No matching coffee or dessert found 😢");
+  }
+}

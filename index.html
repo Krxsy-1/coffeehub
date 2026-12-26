@@ -1,462 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playwrite+HU:wght@100..400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <title>Coffee</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoffeeHub: every cup is $4.50</title>
+  <meta name="description" content="Nine coffees and eight desserts, all $4.50. See what goes into each cup, build your order and show it at the counter.">
+  <meta name="theme-color" content="#F1F5F9">
+  <link rel="preload" href="fonts/sansita-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:title" content="CoffeeHub: every cup is $4.50">
+  <meta property="og:description" content="Nine coffees and eight desserts, all one price. See what goes into each cup before you order.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://coffeehub-mu.vercel.app/">
+  <meta property="og:image" content="https://coffeehub-mu.vercel.app/share.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-
 <body>
-    <header>
-        <section class="hero">
-            <div class="hero-overlay">
-                <nav class="navbar">
-                    <div class="logo">☕ CoffeeHub</div>
+  <a class="skip" href="#coffee">Skip to the menu</a>
 
-                    <div class="hamburger" onclick="toggleMenu()">
-                        <i class="fa-solid fa-bars"></i>
-                    </div>
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="CoffeeHub, back to top"><svg class="mug" viewBox="0 0 40 36" aria-hidden="true"><path class="mug-body" d="M4 5h24v18a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9z"/><path class="mug-handle" d="M28 11h3a6 6 0 0 1 0 12h-3"/><path class="mug-rim" d="M2 5h28"/></svg><span>CoffeeHub</span></a>
+    <nav aria-label="Main">
+      <a href="#coffee">Coffee</a>
+      <a href="#desserts">Desserts</a>
+      <a href="#menu-search" id="search-link">Search</a>
+    </nav>
+    <button class="button primary" id="open-order" type="button">Order <span id="order-count" aria-hidden="true">0</span><span class="sr" id="order-count-text">, empty</span></button>
+  </header>
 
-                    <ul class="nav-links">
-                        <li><a href="#Home">HOME</a></li>
-                        <li><a href="#Coffee">COFFEE</a></li>
-                        <li><a href="#Bakery">BAKERY</a></li>
-                        <li><a href="#Shop">SHOP</a></li>
-                        <li><a href="#About">ABOUT</a></li>
-                        <li><a href="#Login">LOGIN</a></li>
-                    </ul>
-
-                    <div class="search-container">
-                    <button class="cute-search" onclick="toggleSearchBar()">
-                    <i class="fas fa-mug-hot"></i> Search
-                    </button>
-                    <input type="text" id="searchInput" placeholder="Find your craving..." class="hidden-search">
-                    </div>
-
-                </nav>
-
-                <div class="hero-content">
-                    <p class="welcome">
-                        Welcome!
-                    </p>
-                    <h1 class="hero-text">
-                        We serve the richest Coffee
-                        <span> in the city! </span>
-                    </h1>
-                    <button class="top-order-button">
-                        Order Now
-                    </button>
-                </div>
-            </div>
-            <ul class="beverage-icons">
-                <li><img src="./images/coffee-cup.png" alt="Hot-Coffee" />
-                    <p class="beverage-names">
-                        Hot Coffee
-                    </p>
-                </li>
-                <li><img src="./images/iced-coffee.png" alt="Cold-Coffee" />
-                    <p class="beverage-names">
-                        Cold Coffee
-                    </p>
-                </li>
-                <li><img src="./images/cupcoffee.png" alt="Cup-Coffee" />
-                    <p class="beverage-names">
-                        Cup Coffee
-                    </p>
-                </li>
-                <li><img src="./images/dessert.png" alt="Dessert" />
-                    <p class="beverage-names">
-                        Dessert
-                    </p>
-                </li>
-            </ul>
-        </section>
-    </header>
-
-    <section class="specials">
-  <div class="fade-in">
-    <div class="special-coffees">
-      <h2 class="coffee-header">OUR SPECIAL COFFEE</h2>
-
-      <div class="swiper coffeeSwiper">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide">
-            <div class="type">
-              <img src="./images/lungocoffee.jpg" alt="Lungo Coffee" />
-              <p class="name">Lungo Coffee</p>
-              <p class="description">A smooth extended espresso with extra water.</p>
-              <div class="price-order">
-                <p class="price">$4.50</p>
-                <button class="order-button">Order Now</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="type">
-              <img src="./images/dolgonacoffee.jpg" alt="Dalgona Coffee" />
-              <p class="name">Dalgona Coffee</p>
-              <p class="description">Whipped coffee made using instant coffee</p>
-              <div class="price-order">
-                <p class="price">$4.50</p>
-                <button class="order-button">Order Now</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="type">
-              <img src="./images/icedcoffee.jpg" alt="Iced Coffee" />
-              <p class="name">Iced Coffee</p>
-              <p class="description">Chilled coffee served over ice, with a drizzle of caramel.</p>
-              <div class="price-order">
-                <p class="price">$4.50</p>
-                <button class="order-button">Order Now</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="type">
-              <img src="./images/filtercoffee.jpg" alt="Filter Coffee" />
-              <p class="name">Filter Coffee</p>
-              <p class="description">75% coffee and 25% chicory freshly roasted.</p>
-              <div class="price-order">
-                <p class="price">$4.50</p>
-                <button class="order-button">Order Now</button>
-              </div>
-            </div>
-          </div>
-        
-
-           <div class="swiper-slide">
-            <div class="type">
-                <img src="./images/affogato.jpg" alt="Affogato" />
-                <p class="name">Affogato Classique</p>
-                <p class="description">A scoop of vanilla ice cream drenched in hot espresso.</p>
-                <div class="price-order">
-                    <p class="price">$4.50</p>
-                    <button class="order-button">Order Now</button>
-                </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="type">
-                <img src="./images/Cappuncino.jpg" alt="Cappucino" />
-                <p class="name">Cappucino</p>
-                <p class="description">Bold espresso softened by steamed milk and topped with airy foam.</p>
-                <div class="price-order">
-                    <p class="price">$4.50</p>
-                    <button class="order-button">Order Now</button>
-                </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="type">
-                <img src="./images/Latte.jpg" alt="Latte" />
-                <p class="name">Latte</p>
-                <p class="description">smooth espresso blended with steamed milk and topped with a light layer of foam.</p>
-                <div class="price-order">
-                    <p class="price">$4.50</p>
-                    <button class="order-button">Order Now</button>
-                </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="type">
-                <img src="./images/doppio.jpg" alt="Doppio" />
-                <p class="name">Doppio</p>
-                <p class="description">A double shot of espresso served straight up.</p>
-                <div class="price-order">
-                    <p class="price">$4.50</p>
-                    <button class="order-button">Order Now</button>
-                </div>
-            </div>
-          </div>
-
-          <div class="swiper-slide">
-            <div class="type">
-                <img src="./images/americanno.jpg" alt="Americano" />
-                <p class="name">Americano</p>
-                <p class="description">A rich espresso mellowed with hot water.</p>
-                <div class="price-order">
-                    <p class="price">$4.50</p>
-                    <button class="order-button">Order Now</button>
-                </div>
-            </div>
-          </div>
-
-        </div>
-        <div class="swiper-button-prev coffee-prev"></div>
-        <div class="swiper-button-next coffee-next"></div>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Every <span class="filled" data-text="cup">cup</span> is $4.50. Pick what goes in it.</h1>
+        <p>Drag from straight coffee to mostly milk and watch the mug fill. Desserts are $4.50 too.</p>
       </div>
+
+      <div class="hero-mug">
+        <svg id="mug-diagram" viewBox="0 0 520 380" role="img" aria-labelledby="mug-title">
+          <title id="mug-title">What is in the cup</title>
+          <defs><clipPath id="inside"><path d="M196 52H424V232A88 88 0 0 1 336 320H284A88 88 0 0 1 196 232Z"/></clipPath></defs>
+          <path class="handle" d="M432 104h18a48 48 0 0 1 0 116h-20"/>
+          <path class="body" d="M184 46H436V234A98 98 0 0 1 338 332H282A98 98 0 0 1 184 234Z"/>
+          <g clip-path="url(#inside)" id="layers"><rect class="empty" x="196" y="52" width="228" height="268"/></g>
+          <path class="rim" d="M176 46H444"/>
+          <g id="layer-labels"></g>
+        </svg>
+      </div>
+
+      <div class="hero-pick">
+        <label for="mix">How much milk?</label>
+        <input type="range" id="mix" min="0" max="8" step="1" value="6" aria-valuetext="Cappuccino">
+        <div class="range-ends" aria-hidden="true"><span>Straight coffee</span><span>Mostly milk</span></div>
+        <div class="pick">
+          <img id="pick-photo" src="img/cappuccino-s.webp" width="480" height="720" alt="">
+          <div>
+            <h2 id="pick-name">Cappuccino</h2>
+            <p id="pick-text">Bold espresso, steamed milk and a thick cap of foam.</p>
+          </div>
+        </div>
+        <button class="button primary" id="pick-add" type="button">Add cappuccino</button>
+      </div>
+    </section>
+
+    <ul class="kinds" aria-label="Jump to a kind of drink or dessert">
+      <li><a href="#coffee" data-first="doppio"><span class="icon" style="--icon: url(img/icon-black.png)"></span>Black</a></li>
+      <li><a href="#coffee" data-first="cappuccino"><span class="icon" style="--icon: url(img/icon-milk.png)"></span>With milk</a></li>
+      <li><a href="#coffee" data-first="iced"><span class="icon" style="--icon: url(img/icon-cold.png)"></span>Cold</a></li>
+      <li><a href="#desserts" data-first="tiramisu"><span class="icon" style="--icon: url(img/icon-dessert.png)"></span>Desserts</a></li>
+    </ul>
+
+    <div class="search">
+      <label for="menu-search">Search the menu</label>
+      <input type="search" id="menu-search" placeholder="e.g. milk, chocolate, raspberry" autocomplete="off" enterkeyhint="search">
+      <p id="search-status" role="status"></p>
     </div>
-  </div>
 
-  <div class="fade-in">
-    <div class="special-desserts">
-    <h2 class="dessert-header">OUR SPECIAL DESSERTS</h2>
+    <div id="menu">
+      <section class="coffee" id="coffee" aria-labelledby="coffee-title">
+        <div class="menu-head">
+          <h2 id="coffee-title">Coffee</h2>
+          <div class="arrows">
+            <button class="button" type="button" data-dir="-1" aria-label="Previous coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="button" type="button" data-dir="1" aria-label="Next coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+          <ul class="track" tabindex="0" aria-label="Coffee, scrolls sideways">
+            <li class="item item-wide" data-id="doppio">
+              <img src="img/doppio-l.webp" srcset="img/doppio-s.webp 480w, img/doppio-l.webp 763w" sizes="(min-width: 900px) 640px, 100vw" width="763" height="953" alt="Doppio in a square glass on a newspaper" style="object-position: 50% 45%" loading="lazy">
+              <div class="item-title"><span class="mini-cup" aria-hidden="true"></span><h3>Doppio</h3></div>
+              <p>A double shot of espresso, served straight up.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="lungo">
+              <img src="img/lungo-l.webp" srcset="img/lungo-s.webp 480w, img/lungo-l.webp 960w" sizes="(min-width: 900px) 320px, 50vw" width="960" height="960" alt="Lungo in a clear glass on a white saucer" style="object-position: 50% 50%" loading="lazy">
+              <div class="item-title"><span class="mini-cup" aria-hidden="true"></span><h3>Lungo</h3></div>
+              <p>A long, smooth espresso pulled with extra water.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="americano">
+              <img src="img/americano-l.webp" srcset="img/americano-s.webp 480w, img/americano-l.webp 673w" sizes="(min-width: 900px) 320px, 50vw" width="673" height="1200" alt="Americano in a white cup and saucer" style="object-position: 50% 55%" loading="lazy">
+              <div class="item-title"><span class="mini-cup" aria-hidden="true"></span><h3>Americano</h3></div>
+              <p>A double espresso mellowed with hot water.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="cappuccino">
+              <img src="img/cappuccino-l.webp" srcset="img/cappuccino-s.webp 480w, img/cappuccino-l.webp 736w" sizes="(min-width: 900px) 320px, 50vw" width="736" height="1104" alt="Cappuccino with a heart in the foam" style="object-position: 50% 48%" loading="lazy">
+              <div class="item-title"><span class="mini-cup" aria-hidden="true"></span><h3>Cappuccino</h3></div>
+              <p>Bold espresso, steamed milk and a thick cap of foam.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="filter">
+              <img src="img/filter-l.webp" srcset="img/filter-s.webp 480w, img/filter-l.webp 410w" sizes="(min-width: 900px) 320px, 50vw" width="410" height="570" alt="Filter coffee in a steel tumbler on a green leaf" style="object-position: 50% 50%" loading="lazy">
+              <div class="item-title"><span class="mini-cup" aria-hidden="true"></span><h3>Filter coffee</h3></div>
+              <p>75% coffee and 25% chicory, freshly roasted, with hot milk.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item item-wide" data-id="latte">
+              <img src="img/latte-l.webp" srcset="img/latte-s.webp 480w, img/latte-l.webp 736w" sizes="(min-width: 900px) 640px, 100vw" width="736" height="1097" alt="Latte in a glass cup with a leaf in the foam" style="object-position: 50% 66%" loading="lazy">
+              <div class="item-title"><span class="mini-cup" aria-hidden="true"></span><h3>Latte</h3></div>
+              <p>Espresso with plenty of steamed milk and a thin layer of foam.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="iced">
+              <img src="img/iced-l.webp" srcset="img/iced-s.webp 480w, img/iced-l.webp 736w" sizes="(min-width: 900px) 320px, 50vw" width="736" height="1308" alt="Iced coffee with caramel in a takeaway cup" style="object-position: 50% 62%" loading="lazy">
+              <div class="item-title"><span class="mini-cup" aria-hidden="true"></span><h3>Iced coffee</h3></div>
+              <p>Chilled coffee and milk over ice, with a drizzle of caramel.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="dalgona">
+              <img src="img/dalgona-l.webp" srcset="img/dalgona-s.webp 480w, img/dalgona-l.webp 960w" sizes="(min-width: 900px) 320px, 50vw" width="960" height="1439" alt="Dalgona coffee in a tall glass with a straw" style="object-position: 50% 62%" loading="lazy">
+              <div class="item-title"><span class="mini-cup" aria-hidden="true"></span><h3>Dalgona</h3></div>
+              <p>Whipped instant coffee on top of cold milk.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item item-wide" data-id="affogato">
+              <img src="img/affogato-l.webp" srcset="img/affogato-s.webp 480w, img/affogato-l.webp 664w" sizes="(min-width: 900px) 640px, 100vw" width="664" height="886" alt="Espresso being poured over scoops of vanilla ice cream" style="object-position: 50% 60%" loading="lazy">
+              <div class="item-title"><span class="mini-cup" aria-hidden="true"></span><h3>Affogato</h3></div>
+              <p>Vanilla ice cream with a hot espresso poured over it.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+          </ul>
+      </section>
 
-    <div class="swiper dessertSwiper">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide">
-            <div class="type">
-          <img src="images/gulabjamun.jpg" alt="Gulab Jamun" />
-          <p class="name">Gulab Jamun</p>
-          <p class="description">Made with milk, solids, sugar, rose water and cardamom</p>
-          <div class="price-order">
-            <p class="price">$4.50</p>
-            <button class="order-button">Order Now</button>
-          </div>
+      <section class="desserts" id="desserts" aria-labelledby="desserts-title">
+        <div class="inner">
+        <div class="menu-head">
+          <h2 id="desserts-title">Desserts</h2>
+          <div class="arrows">
+            <button class="button" type="button" data-dir="-1" aria-label="Previous desserts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="button" type="button" data-dir="1" aria-label="Next desserts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
+          <ul class="track" tabindex="0" aria-label="Desserts, scrolls sideways">
+            <li class="item item-wide" data-id="tiramisu">
+              <img src="img/tiramisu-l.webp" srcset="img/tiramisu-s.webp 480w, img/tiramisu-l.webp 960w" sizes="(min-width: 900px) 640px, 100vw" width="960" height="960" alt="A square of chocolate tiramisu dusted with cocoa" style="object-position: 50% 50%" loading="lazy">
+              <div class="item-title"><h3>Chocolate tiramisu</h3></div>
+              <p>Layers of mascarpone cream and chocolate.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="gulab">
+              <img src="img/gulab-l.webp" srcset="img/gulab-s.webp 480w, img/gulab-l.webp 736w" sizes="(min-width: 900px) 320px, 50vw" width="736" height="1051" alt="Gulab jamun stacked on a plate with syrup poured over" style="object-position: 50% 68%" loading="lazy">
+              <div class="item-title"><h3>Gulab jamun</h3></div>
+              <p>Milk solids and sugar with rose water and cardamom.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="tart">
+              <img src="img/tart-l.webp" srcset="img/tart-s.webp 480w, img/tart-l.webp 960w" sizes="(min-width: 900px) 320px, 50vw" width="960" height="1440" alt="A slice of chocolate raspberry tart on a plate" style="object-position: 60% 50%" loading="lazy">
+              <div class="item-title"><h3>Chocolate raspberry tart</h3></div>
+              <p>Chocolate crust, raspberry purée and silky ganache.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item item-wide" data-id="churros">
+              <img src="img/churros-l.webp" srcset="img/churros-s.webp 480w, img/churros-l.webp 736w" sizes="(min-width: 900px) 640px, 100vw" width="736" height="736" alt="Churros on a plate with a bowl of chocolate sauce" style="object-position: 50% 50%" loading="lazy">
+              <div class="item-title"><h3>Churros</h3></div>
+              <p>Fried dough with sugar and cinnamon.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="profiteroles">
+              <img src="img/profiteroles-l.webp" srcset="img/profiteroles-s.webp 480w, img/profiteroles-l.webp 960w" sizes="(min-width: 900px) 320px, 50vw" width="960" height="1440" alt="Three profiteroles topped with chocolate" style="object-position: 50% 60%" loading="lazy">
+              <div class="item-title"><h3>Profiteroles</h3></div>
+              <p>Choux puffs filled with ice cream, with chocolate on top.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="napoleons">
+              <img src="img/napoleons-l.webp" srcset="img/napoleons-s.webp 480w, img/napoleons-l.webp 736w" sizes="(min-width: 900px) 320px, 50vw" width="736" height="1026" alt="Rows of napoleons topped with raspberries" style="object-position: 50% 40%" loading="lazy">
+              <div class="item-title"><h3>Raspberry cream napoleons</h3></div>
+              <p>Crisp puff pastry, vanilla cream and fresh raspberries.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item item-wide" data-id="lamingtons">
+              <img src="img/lamingtons-l.webp" srcset="img/lamingtons-s.webp 480w, img/lamingtons-l.webp 960w" sizes="(min-width: 900px) 640px, 100vw" width="960" height="960" alt="A lamington rolled in coconut with berries around it" style="object-position: 50% 50%" loading="lazy">
+              <div class="item-title"><h3>Australian lamingtons</h3></div>
+              <p>Sponge cake dipped in chocolate and coconut.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+            <li class="item" data-id="pecan">
+              <img src="img/pecan-l.webp" srcset="img/pecan-s.webp 480w, img/pecan-l.webp 960w" sizes="(min-width: 900px) 320px, 50vw" width="960" height="1440" alt="A slice of layered pecan cake on a plate" style="object-position: 50% 55%" loading="lazy">
+              <div class="item-title"><h3>Butter pecan cake</h3></div>
+              <p>A moist, nutty layer cake.</p>
+              <button class="button add" type="button">Add, $4.50</button>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
 
-        <div class="swiper-slide">
-            <div class="type">
-          <img src="images/chocolatetiramisu.jpg" alt="Chocolate Tiramisu" />
-          <p class="name">Chocolate Tiramisu</p>
-          <p class="description">Made with layers of mascarpone cream, chocolate.</p>
-          <div class="price-order">
-            <p class="price">$4.50</p>
-            <button class="order-button">Order Now</button>
-          </div>
-          </div>
-        </div>
-
-        <div class="swiper-slide">
-            <div class="type">
-          <img src="images/churros.jpg" alt="Churros" />
-          <p class="name">Churros</p>
-          <p class="description">Fried-dough pastry, sprinkled with sugar and cinnamon</p>
-          <div class="price-order">
-            <p class="price">$4.50</p>
-            <button class="order-button">Order Now</button>
-          </div>
-        </div>
-        </div>
-
-        <div class="swiper-slide">
-            <div class="type">
-          <img src="images/lamingtons.jpg" alt="Australian Lamingtons" />
-          <p class="name">Australian Lamingtons</p>
-          <p class="description">Sponge cake dipped in chocolate and coconut.</p>
-          <div class="price-order">
-            <p class="price">$4.50</p>
-            <button class="order-button">Order Now</button>
-          </div>
-        </div>
-        </div>
-
-        <div class="swiper-slide">
-           <div class="type">
-          <img src="images/profiteroles.jpg" alt="Profiteroles" />
-          <p class="name">Profiteroles</p>
-          <p class="description">Choux pastry puffs filled with ice cream, topped with chocolate drizzle.</p>
-          <div class="price-order">
-            <p class="price">$4.50</p>
-            <button class="order-button">Order Now</button>
-          </div>
-          </div>
-        </div>
-
-        <div class="swiper-slide">
-            <div class="type">
-          <img src="images/chocolateraspberrytart.jpg" alt="Chocolate Raspberry Tart" />
-          <p class="name">Chocolate Raspberry Tart</p>
-          <p class="description">Buttery chocolate crust, raspberry purée, and silky ganache.</p>
-          <div class="price-order">
-            <p class="price">$4.50</p>
-            <button class="order-button">Order Now</button>
-          </div>
-        </div>
-        </div>
-
-        <div class="swiper-slide">
-            <div class="type">
-          <img src="images/pecanrum.jpg" alt="Butter Pecan Cake" />
-          <p class="name">Butter Pecan Cake</p>
-          <p class="description">A rich, nutty, and irresistibly moist cake.</p>
-          <div class="price-order">
-            <p class="price">$4.50</p>
-            <button class="order-button">Order Now</button>
-          </div>
-          </div>
-        </div>
-
-        <div class="swiper-slide">
-            <div class="type">
-          <img src="images/napoleons.jpg" alt="Raspberry Cream Napoleons" />
-          <p class="name">Raspberry Cream Napoleons</p>
-          <p class="description">Crisp puff pastry, silky vanilla cream, fresh raspberries.</p>
-          <div class="price-order">
-            <p class="price">$4.50</p>
-            <button class="order-button">Order Now</button>
-          </div>
-          </div>
-        </div>
+    <section class="counter" aria-labelledby="counter-title">
+      <img src="img/counter-l.webp" srcset="img/counter-s.webp 480w, img/counter-l.webp 1400w" sizes="(min-width: 900px) 60vw, 100vw" width="1400" height="933" alt="A barista pouring milk into a coffee behind the counter" loading="lazy">
+      <div class="counter-copy">
+        <h2 id="counter-title">Order on your phone, collect at the counter</h2>
+        <p>Add what you want, then open your order and choose “Show at the counter”. The barista reads it off your screen, so nobody has to shout over the grinder.</p>
+        <button class="button" id="open-order-2" type="button">See your order</button>
       </div>
-
-      <div class="swiper-button-next dessert-next"></div>
-      <div class="swiper-button-prev dessert-prev"></div>
-      </div>
     </section>
+  </main>
 
+  <footer>
+    <a class="logo" href="#top" aria-label="CoffeeHub, back to top"><svg class="mug" viewBox="0 0 40 36" aria-hidden="true"><path class="mug-body" d="M4 5h24v18a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9z"/><path class="mug-handle" d="M28 11h3a6 6 0 0 1 0 12h-3"/><path class="mug-rim" d="M2 5h28"/></svg><span>CoffeeHub</span></a>
+    <p>Nine coffees, eight desserts, one price.</p>
+    <nav aria-label="Footer"><a href="#coffee">Coffee</a><a href="#desserts">Desserts</a><a href="#top">Back to top</a></nav>
+  </footer>
 
+  <dialog id="order" aria-labelledby="order-title">
+    <div class="order-head">
+      <h2 id="order-title" tabindex="-1">Your order</h2>
+      <button class="button" id="close-order" type="button">Close</button>
+    </div>
+    <div id="order-body"></div>
+  </dialog>
+  <div class="sr" id="announce" aria-live="polite"></div>
 
-    <section class="banner">
-        <div class="fade-in">
-            <div class="banner-content">
-                <p class="banner-text">
-                    Check out our best
-                    <br>
-                    coffee beans
-                </p>
-                <button class="explore-button">
-                    Explore our products >>
-                </button>
-            </div>
-    </section>
-
-    <section class="customer-reviews">
-        <div class="fade-in">
-            <div class="customer-reviews-content">
-                <p class="italic-text">
-                    Come and join
-                </p>
-                <p class="customer-text">
-                    OUR HAPPY CUSTOMERS
-                </p>
-            </div>
-
-            <div class="customer-reviews">
-                <div class="customer-card">
-                    <img src="./images/person1.jpg" alt="Customer 1" />
-                    <p class="customer-name">John Doe</p>
-                    <p class="customer-stars">⭐⭐⭐⭐⭐</p>
-                    <p class="customer-review">
-                        "The coffee here is absolutely amazing! The rich aroma and bold flavors make every sip a
-                        delight. Highly recommend!"
-                    </p>
-                </div>
-                <div class="customer-card">
-                    <img src="./images/person2.jpg" alt="Customer 2" />
-                    <p class="customer-name">Jane Smith</p>
-                    <p class="customer-stars">⭐⭐⭐⭐⭐</p>
-                    <p class="customer-review">
-                        "I love the cozy atmosphere of this coffee shop. The baristas are friendly and the coffee is
-                        top-notch. A perfect spot to relax and enjoy a great cup of coffee."
-                    </p>
-                </div>
-                <div class="customer-card">
-                    <img src="./images/person3.jpg" alt="Customer 3" />
-                    <p class="customer-name">Emily Johnson</p>
-                    <p class="customer-stars">⭐⭐⭐⭐⭐</p>
-                    <p class="customer-review">
-                        "This place has become my go-to for coffee. The variety of blends and the quality of the beans
-                        are outstanding. I can't get enough of their espresso!"
-                    </p>
-                </div>
-            </div>
-        </div>
-        </div>
-    </section>
-
-
-
-    <section class="banner-2">
-        <div class="fade-in">
-            <div class="banner-2-content">
-                <p class="banner-2-header-text">
-                    Join in and get 15% Off!
-                </p>
-                <p class="banner-2-text">
-                    Subscribe to our newsletter and get 15% off discount code
-                </p>
-                <div class="subscription">
-                    <div class="input-icon">
-                        <i class="fa-solid fa-envelope"></i>
-                        <input type="text" placeholder="Email address">
-                    </div>
-                    <button class="subscribe">
-                        Subscribe
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <footer>
-        <div class="fade-in">
-            <section class="footer">
-                <div class="footer-container">
-                    <div class="footer-column">
-                        <h3 class="footer-logo">☕ CoffeeHub</h3>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>PRIVACY</h4>
-                        <ul>
-                            <li><a href="#">Terms of use</a></li>
-                            <li><a href="#">Privacy policy</a></li>
-                            <li><a href="#">Cookies</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>SERVICES</h4>
-                        <ul>
-                            <li><a href="#">Shop</a></li>
-                            <li><a href="#">Order Ahead</a></li>
-                            <li><a href="#">Delivery</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>ABOUT US</h4>
-                        <ul>
-                            <li><a href="#">Find a location</a></li>
-                            <li><a href="#">Meet us</a></li>
-                            <li><a href="#">Our story</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>INFORMATION</h4>
-                        <ul>
-                            <li><a href="#">Pricing & gifting</a></li>
-                            <li><a href="#">Sell your products</a></li>
-                            <li><a href="#">Jobs</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-column social">
-                        <h4>SOCIAL MEDIA</h4>
-                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
-                    </div>
-                </div>
-            </section>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
